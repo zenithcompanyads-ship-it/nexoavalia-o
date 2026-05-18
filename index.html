@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#ffffff" />
+<title>Nexo · Avaliação do seu Apple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f5f4ef;
+    --ink: #0a0a0a;
+    --ink-2: #2a2a2a;
+    --muted: #6b6b6b;
+    --soft: #a8a8a8;
+    --line: #ececea;
+    --line-2: #d8d8d4;
+    --orange: #ff5a1f;
+    --orange-2: #ff7a3d;
+    --orange-soft: #fff1eb;
+    --green: #16a34a;
+    --green-soft: #ecfdf3;
+    --yellow: #ca8a04;
+    --yellow-soft: #fefce8;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 2px rgba(10,10,10,0.04), 0 0 0 1px rgba(10,10,10,0.04);
+    --shadow: 0 4px 24px rgba(10,10,10,0.06), 0 0 0 1px rgba(10,10,10,0.04);
+    --shadow-lg: 0 20px 60px rgba(10,10,10,0.08), 0 0 0 1px rgba(10,10,10,0.04);
+    --shadow-orange: 0 8px 28px rgba(255, 90, 31, 0.28);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(255, 90, 31, 0.06), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(255, 90, 31, 0.04), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 247, 0.85);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .logo {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-orange);
+  }
+  .logo svg { width: 20px; height: 20px; }
+  .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+
+  .progress {
+    flex: 1;
+    max-width: 240px;
+    height: 6px;
+    background: var(--line);
+    border-radius: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--orange), var(--orange-2));
+    width: 0%;
+    transition: width 0.4s cubic-bezier(.2,.8,.2,1);
+    border-radius: 100px;
+  }
+  .step-counter {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .step-counter b { color: var(--ink); font-weight: 600; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    min-height: calc(100vh - 67px);
+  }
+
+  .slide {
+    display: none;
+    animation: fadeUp 0.45s cubic-bezier(.2,.8,.2,1);
+  }
+  .slide.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--orange);
+  }
+  .question {
+    font-size: clamp(28px, 4.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .question .accent { color: var(--orange); font-style: italic; }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+    max-width: 540px;
+  }
+
+  .welcome-hero { padding: 24px 0 16px; }
+  .welcome-stats {
+    display: flex;
+    gap: 24px;
+    margin: 28px 0 36px;
+    flex-wrap: wrap;
+  }
+  .stat .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+  }
+  .stat .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+  .stat-divider { width: 1px; background: var(--line); }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .option-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+  }
+  .option-card:hover {
+    border-color: var(--ink-2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .option-card.selected {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.1);
+  }
+  .option-card .emoji {
+    font-size: 32px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .option-card .opt-text { flex: 1; }
+  .option-card .opt-title {
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .option-card .opt-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .cols-3 .option-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 16px;
+  }
+  .cols-3 .option-card .emoji { font-size: 44px; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+  .field label .req { color: var(--orange); margin-left: 2px; }
+  .input, .select, .textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.1);
+  }
+  .input::placeholder { color: var(--soft); font-weight: 400; }
+  .textarea { resize: vertical; min-height: 100px; font-family: inherit; }
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2.5'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    padding-right: 46px;
+  }
+
+  .autocomplete-wrap { position: relative; }
+  .ac-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 20;
+    display: none;
+  }
+  .ac-list.open { display: block; }
+  .ac-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: background 0.1s ease;
+    border-bottom: 1px solid var(--line);
+  }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover {
+    background: var(--orange-soft);
+    color: var(--orange);
+  }
+  .ac-item mark {
+    background: transparent;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .check-question {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+  .check-question.answered {
+    border-color: var(--orange);
+    background: linear-gradient(180deg, #fff, var(--orange-soft));
+  }
+  .check-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .check-emoji {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .check-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .check-help {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .check-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .opt-btn {
+    background: var(--surface-2);
+    border: 1.5px solid transparent;
+    color: var(--ink-2);
+    padding: 14px 12px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .opt-btn .opt-icon { font-size: 22px; }
+  .opt-btn:hover {
+    background: white;
+    border-color: var(--line-2);
+  }
+  .opt-btn.active-ok {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .opt-btn.active-warn {
+    background: var(--yellow-soft);
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+  .opt-btn.active-bad {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .battery-control {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+  }
+  .battery-readout {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .battery-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .battery-unit {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .battery-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: var(--line);
+    border-radius: 100px;
+    outline: none;
+    cursor: pointer;
+  }
+  .battery-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: var(--shadow-orange);
+  }
+  .battery-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: var(--shadow-orange);
+  }
+  .battery-skip {
+    display: block;
+    margin: 10px auto 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+  }
+  .battery-skip:hover { color: var(--orange); }
+
+  .check-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 14px;
+    padding-top: 8px;
+  }
+  .check-section-title:first-child { margin-top: 0; }
+  .check-section-title .num {
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .check-section-title .name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+  }
+  .check-section-title .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .score-card {
+    background: linear-gradient(135deg, var(--ink) 0%, #1f1f1f 100%);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 90, 31, 0.25), transparent 60%);
+    pointer-events: none;
+  }
+  .score-card > * { position: relative; z-index: 1; }
+  .score-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .score-ring {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 24px;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle { fill: none; stroke-width: 12; }
+  .score-ring .bg-circle { stroke: rgba(255,255,255,0.1); }
+  .score-ring .fg-circle {
+    stroke: var(--orange);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s cubic-bezier(.2,.8,.2,1);
+  }
+  .score-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .score-value .num {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .score-value .of {
+    font-size: 13px;
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .score-cond {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .score-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    align-items: center;
+  }
+  .btn {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: -0.01em;
+    padding: 16px 28px;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: white;
+    box-shadow: var(--shadow);
+  }
+  .btn-primary:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-orange);
+  }
+  .btn-primary:disabled {
+    background: var(--line-2);
+    color: var(--soft);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-whatsapp {
+    background: var(--orange);
+    color: white;
+    box-shadow: var(--shadow-orange);
+    width: 100%;
+    padding: 18px 32px;
+    font-size: 16px;
+  }
+  .btn-whatsapp:hover {
+    background: var(--orange-2);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 16px 20px;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  .final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .helper {
+    background: var(--orange-soft);
+    border: 1px solid rgba(255, 90, 31, 0.2);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #8a3410;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .helper-icon { flex-shrink: 0; font-size: 16px; }
+
+  .footer {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--soft);
+  }
+  .footer b { color: var(--orange); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .container { padding: 28px 16px 80px; }
+    .topbar-inner { padding: 12px 16px; }
+    .progress { max-width: 140px; }
+    .check-question { padding: 22px 20px; border-radius: var(--radius); }
+    .check-options { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .opt-btn { padding: 12px 8px; font-size: 12px; }
+    .opt-btn .opt-icon { font-size: 20px; }
+    .cols-3 .option-card { padding: 22px 12px; }
+    .cols-3 .option-card .emoji { font-size: 36px; }
+    .nav { flex-direction: column-reverse; align-items: stretch; }
+    .nav .btn { width: 100%; }
+    .welcome-stats { gap: 16px; }
+    .stat .num { font-size: 22px; }
+    .score-card { padding: 32px 20px; }
+    .score-ring { width: 160px; height: 160px; }
+    .score-value .num { font-size: 48px; }
+    .score-cond { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20V4L20 20V4" stroke="white" stroke-width="3" stroke-linecap="square"/>
+        </svg>
+      </div>
+      <div class="brand-name">nexo</div>
+    </a>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="step-counter"><b id="stepNow">1</b> de <span id="stepTotal">5</span></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SLIDE 1: WELCOME -->
+  <section class="slide active" data-slide="welcome">
+    <div class="welcome-hero">
+      <div class="eyebrow">Avaliação de Seminovo</div>
+      <h1 class="question">Quanto vale o <span class="accent">seu Apple?</span></h1>
+      <p class="sub">Em menos de 2 minutos, descubra o estado do seu aparelho e receba uma proposta direto no WhatsApp. Sem cadastro, sem complicação.</p>
+
+      <div class="welcome-stats">
+        <div class="stat">
+          <div class="num">+300</div>
+          <div class="label">Clientes atendidos</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="num">2 min</div>
+          <div class="label">Pra avaliar</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="num">100%</div>
+          <div class="label">Sem compromisso</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-primary" onclick="goNext()">
+        Começar agora
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DEVICE -->
+  <section class="slide" data-slide="device">
+    <div class="eyebrow">Pergunta 1</div>
+    <h2 class="question">Qual aparelho você quer avaliar?</h2>
+    <p class="sub">Escolha o tipo do seu Apple. As próximas perguntas se adaptam ao que você selecionar.</p>
+
+    <div class="options-grid cols-3">
+      <button class="option-card" data-device="iphone" onclick="selectDevice('iphone')">
+        <span class="emoji">📱</span>
+        <div class="opt-text">
+          <div class="opt-title">iPhone</div>
+          <div class="opt-desc">Todos os modelos</div>
+        </div>
+      </button>
+      <button class="option-card" data-device="ipad" onclick="selectDevice('ipad')">
+        <span class="emoji">📲</span>
+        <div class="opt-text">
+          <div class="opt-title">iPad</div>
+          <div class="opt-desc">Pro, Air, Mini</div>
+        </div>
+      </button>
+      <button class="option-card" data-device="macbook" onclick="selectDevice('macbook')">
+        <span class="emoji">💻</span>
+        <div class="opt-text">
+          <div class="opt-title">MacBook</div>
+          <div class="opt-desc">Air ou Pro</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="goBack()">← Voltar</button>
+      <button class="btn btn-primary" id="deviceNext" onclick="goNext()" disabled>
+        Continuar
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MODEL + AGE -->
+  <section class="slide" data-slide="model">
+    <div class="eyebrow">Pergunta 2</div>
+    <h2 class="question">Qual é o <span class="accent">modelo</span>?</h2>
+    <p class="sub">Comece a digitar e selecione na lista que aparecer.</p>
+
+    <div class="field">
+      <label>Modelo do aparelho <span class="req">*</span></label>
+      <div class="autocomplete-wrap">
+        <input type="text" class="input" id="deviceModel"
+               placeholder="Comece a digitar..."
+               autocomplete="off"
+               oninput="onModelInput()"
+               onfocus="onModelInput()"
+               onblur="setTimeout(closeAc, 200)" />
+        <div class="ac-list" id="acList"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Há quanto tempo você tem ele?</label>
+      <select class="select" id="deviceAge">
+        <option value="">Selecione...</option>
+        <option>Menos de 6 meses</option>
+        <option>6 meses a 1 ano</option>
+        <option>1 a 2 anos</option>
+        <option>2 a 3 anos</option>
+        <option>Mais de 3 anos</option>
+      </select>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="goBack()">← Voltar</button>
+      <button class="btn btn-primary" onclick="validateModel()">
+        Continuar
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CHECKLIST -->
+  <section class="slide" data-slide="checklist">
+    <div class="eyebrow">Pergunta 3</div>
+    <h2 class="question">Como está a <span class="accent">condição</span> dele?</h2>
+    <p class="sub">Responda com sinceridade — quanto mais precisa a avaliação, melhor a proposta que conseguimos fazer.</p>
+
+    <div id="checklistContainer"></div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" onclick="goBack()">← Voltar</button>
+      <button class="btn btn-primary" onclick="goNext()">
+        Ver meu score
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: RESULT + CONTACT -->
+  <section class="slide" data-slide="result">
+    <div class="eyebrow">Resultado</div>
+    <h2 class="question">Seu aparelho é <span class="accent" id="condInline">avaliado</span></h2>
+    <p class="sub">Aqui vai um resumo. Preencha seus dados e a gente já te chama no WhatsApp com a proposta.</p>
+
+    <div class="score-card">
+      <div class="score-eyebrow">Score Nexo</div>
+      <div class="score-ring">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle class="bg-circle" cx="90" cy="90" r="78" />
+          <circle class="fg-circle" id="scoreRing" cx="90" cy="90" r="78"
+                  stroke-dasharray="490" stroke-dashoffset="490" />
+        </svg>
+        <div class="score-value">
+          <div class="num" id="scoreNumber">0</div>
+          <div class="of">/ 100 pontos</div>
+        </div>
+      </div>
+      <div class="score-cond" id="condText">—</div>
+      <div class="score-desc" id="condDesc">—</div>
+    </div>
+
+    <div class="field">
+      <label>Seu nome <span class="req">*</span></label>
+      <input type="text" class="input" id="customerName" placeholder="Como devemos te chamar?" />
+    </div>
+
+    <div class="field">
+      <label>Seu WhatsApp <span class="req">*</span></label>
+      <input type="tel" class="input" id="customerPhone" placeholder="(55) 99999-9999" />
+    </div>
+
+    <div class="field">
+      <label>Alguma observação? (opcional)</label>
+      <textarea class="textarea" id="customerNotes" placeholder="Acessórios inclusos, caixa original, nota fiscal..."></textarea>
+    </div>
+
+    <div class="final-actions">
+      <div class="helper">
+        <span class="helper-icon">⚡</span>
+        <div>Ao continuar, abre o WhatsApp da Nexo com sua avaliação pronta. É só apertar enviar.</div>
+      </div>
+      <button class="btn btn-whatsapp" onclick="enviarWhatsApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a8 8 0 0 0-7 11.9L4 20l4.2-1a8 8 0 0 0 3.8 1A8 8 0 0 0 20 12a7.85 7.85 0 0 0-2.4-5.7m-5.6 12.3a6.6 6.6 0 0 1-3.4-1l-.2-.1-2.5.6.7-2.4-.2-.3a6.6 6.6 0 0 1 5.6-10.1 6.5 6.5 0 0 1 4.7 1.9 6.5 6.5 0 0 1 2 4.7 6.65 6.65 0 0 1-6.7 6.7m3.6-5c-.2-.1-1.2-.6-1.3-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1a5.4 5.4 0 0 1-1.6-1c-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.1-.4l.3-.4.2-.3v-.4l-.6-1.4q-.3-.6-.6-.6h-.4a.86.86 0 0 0-.6.3 2.45 2.45 0 0 0-.8 1.8 4.3 4.3 0 0 0 .9 2.3 8.4 8.4 0 0 0 3.2 2.8c1.9.8 1.9.6 2.3.5a2.1 2.1 0 0 0 1.4-1 1.7 1.7 0 0 0 .1-1c-.1-.1-.2-.2-.4-.3z"/>
+        </svg>
+        Enviar avaliação pelo WhatsApp
+      </button>
+      <button class="btn btn-ghost" onclick="resetForm()">Começar de novo</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    Feito com <b>•</b> por <b>nexo.apple</b> · Uruguaiana – RS
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "5555991573953";
+
+  let currentSlide = 0;
+  const slides = ["welcome", "device", "model", "checklist", "result"];
+  let currentDevice = null;
+  const answers = {};
+
+  const MODELS = {
+    iphone: [
+      "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16",
+      "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15",
+      "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14",
+      "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 Mini",
+      "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 Mini",
+      "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11",
+      "iPhone SE (3ª geração)", "iPhone SE (2ª geração)",
+      "iPhone XS Max", "iPhone XS", "iPhone XR", "iPhone X",
+      "iPhone 8 Plus", "iPhone 8", "iPhone 7 Plus", "iPhone 7"
+    ],
+    ipad: [
+      "iPad Pro 13\" (M4)", "iPad Pro 11\" (M4)",
+      "iPad Pro 12.9\" (6ª geração)", "iPad Pro 11\" (4ª geração)",
+      "iPad Pro 12.9\" (5ª geração)", "iPad Pro 11\" (3ª geração)",
+      "iPad Air (M2) 13\"", "iPad Air (M2) 11\"",
+      "iPad Air (5ª geração)", "iPad Air (4ª geração)",
+      "iPad (10ª geração)", "iPad (9ª geração)", "iPad (8ª geração)",
+      "iPad Mini (7ª geração)", "iPad Mini (6ª geração)", "iPad Mini (5ª geração)"
+    ],
+    macbook: [
+      "MacBook Pro 16\" (M4 Pro/Max)", "MacBook Pro 14\" (M4 Pro/Max)", "MacBook Pro 14\" (M4)",
+      "MacBook Pro 16\" (M3 Pro/Max)", "MacBook Pro 14\" (M3 Pro/Max)", "MacBook Pro 14\" (M3)",
+      "MacBook Pro 16\" (M2 Pro/Max)", "MacBook Pro 14\" (M2 Pro/Max)", "MacBook Pro 13\" (M2)",
+      "MacBook Pro 16\" (M1 Pro/Max)", "MacBook Pro 14\" (M1 Pro/Max)", "MacBook Pro 13\" (M1)",
+      "MacBook Air 15\" (M3)", "MacBook Air 13\" (M3)",
+      "MacBook Air 15\" (M2)", "MacBook Air 13\" (M2)",
+      "MacBook Air 13\" (M1)",
+      "MacBook Pro 13\" (2020 Intel)", "MacBook Pro 15\" (2019)", "MacBook Pro 13\" (2019)",
+      "MacBook Air 13\" (2020 Intel)", "MacBook Air 13\" (2019)"
+    ]
+  };
+
+  const CHECKLISTS = {
+    iphone: [
+      { section: "Tela", items: [
+        { id: "tela", emoji: "📱", title: "Como está a tela?",
+          help: "Olhe de perto, com a luz ligada. Vê algum risco fundo, trinca, mancha escura ou pixel diferente?",
+          options: [
+            { v: "ok", icon: "✨", label: "Perfeita" },
+            { v: "leve", icon: "👌", label: "Riscos leves" },
+            { v: "problema", icon: "💢", label: "Trincada" },
+          ]},
+        { id: "touch", emoji: "👆", title: "O touch funciona em toda a tela?",
+          help: "Passe o dedo nas bordas, cantos e meio. Alguma região não responde ou trava?",
+          options: [
+            { v: "ok", icon: "✅", label: "100%" },
+            { v: "leve", icon: "🟡", label: "Falha às vezes" },
+            { v: "problema", icon: "❌", label: "Não responde" },
+          ]},
+      ]},
+      { section: "Bateria", items: [
+        { id: "bateria", emoji: "🔋", title: "Qual a saúde da bateria?",
+          help: "Ajustes → Bateria → Saúde e Carga da Bateria. Se não souber, é só pular.",
+          type: "percent" },
+      ]},
+      { section: "Estrutura", items: [
+        { id: "corpo", emoji: "📦", title: "E a parte de fora?",
+          help: "Tampa traseira e laterais. Tem amassado, lasca de metal, ou só marquinhas de uso?",
+          options: [
+            { v: "ok", icon: "✨", label: "Impecável" },
+            { v: "leve", icon: "👌", label: "Marcas de uso" },
+            { v: "problema", icon: "💢", label: "Amassado" },
+          ]},
+        { id: "botoes", emoji: "🔘", title: "Os botões respondem?",
+          help: "Volume +/-, power, switch silencioso. Algum deles está mole ou preso?",
+          options: [
+            { v: "ok", icon: "✅", label: "Todos OK" },
+            { v: "leve", icon: "🟡", label: "Um falha" },
+            { v: "problema", icon: "❌", label: "Vários falham" },
+          ]},
+        { id: "biometria", emoji: "🔓", title: "Face ID ou Touch ID funciona?",
+          help: "Desbloqueie com o rosto ou o dedo. Funcionou de primeira?",
+          options: [
+            { v: "ok", icon: "✅", label: "Sempre" },
+            { v: "leve", icon: "🟡", label: "Às vezes" },
+            { v: "problema", icon: "❌", label: "Não funciona" },
+          ]},
+      ]},
+      { section: "Câmera e som", items: [
+        { id: "cameras", emoji: "📷", title: "As câmeras tiram foto nítida?",
+          help: "Teste a traseira e a frontal. Imagem clara, sem mancha ou tremida?",
+          options: [
+            { v: "ok", icon: "✅", label: "As duas OK" },
+            { v: "leve", icon: "🟡", label: "Uma falha" },
+            { v: "problema", icon: "❌", label: "Borrada" },
+          ]},
+        { id: "som", emoji: "🔊", title: "Alto-falante e microfone?",
+          help: "Faça uma ligação rápida. O som sai limpo dos dois lados?",
+          options: [
+            { v: "ok", icon: "✅", label: "Som limpo" },
+            { v: "leve", icon: "🟡", label: "Som baixo" },
+            { v: "problema", icon: "❌", label: "Chia/falha" },
+          ]},
+      ]},
+      { section: "Conectividade e Software", items: [
+        { id: "carga", emoji: "🔌", title: "Carrega normalmente?",
+          help: "Plugue o cabo. Carrega de primeira, ou precisa ficar ajeitando?",
+          options: [
+            { v: "ok", icon: "✅", label: "Normal" },
+            { v: "leve", icon: "🟡", label: "Precisa ajeitar" },
+            { v: "problema", icon: "❌", label: "Não carrega" },
+          ]},
+        { id: "icloud", emoji: "☁️", title: "Está sem bloqueio de iCloud?",
+          help: "Sem conta antiga travando, sem 'iPhone perdido' ativo de outro usuário.",
+          options: [
+            { v: "ok", icon: "✅", label: "Sem bloqueio" },
+            { v: "problema", icon: "❌", label: "Bloqueado" },
+          ]},
+        { id: "originais", emoji: "🛠️", title: "Peças são originais?",
+          help: "Tela e bateria nunca foram trocadas em assistência paralela?",
+          options: [
+            { v: "ok", icon: "✅", label: "Original" },
+            { v: "leve", icon: "🟡", label: "Não sei" },
+            { v: "problema", icon: "❌", label: "Já trocou" },
+          ]},
+      ]},
+    ],
+    ipad: [
+      { section: "Tela", items: [
+        { id: "tela", emoji: "📱", title: "Como está a tela?",
+          help: "Vê algum risco fundo, trinca, mancha escura ou pixel diferente?",
+          options: [
+            { v: "ok", icon: "✨", label: "Perfeita" },
+            { v: "leve", icon: "👌", label: "Riscos leves" },
+            { v: "problema", icon: "💢", label: "Trincada" },
+          ]},
+        { id: "touch", emoji: "👆", title: "O touch funciona em toda a tela?",
+          help: "Teste as bordas, cantos e centro. Tudo responde rapidinho?",
+          options: [
+            { v: "ok", icon: "✅", label: "100%" },
+            { v: "leve", icon: "🟡", label: "Falha às vezes" },
+            { v: "problema", icon: "❌", label: "Não responde" },
+          ]},
+      ]},
+      { section: "Bateria", items: [
+        { id: "bateria_dura", emoji: "🔋", title: "A bateria aguenta o dia?",
+          help: "Pensa no seu uso normal. Você usa o dia todo sem carregar, ou já mata rápido?",
+          options: [
+            { v: "ok", icon: "✅", label: "Aguenta firme" },
+            { v: "leve", icon: "🟡", label: "Dura menos" },
+            { v: "problema", icon: "❌", label: "Acaba rápido" },
+          ]},
+      ]},
+      { section: "Estrutura", items: [
+        { id: "corpo", emoji: "📦", title: "Como está a parte de fora?",
+          help: "Tampa traseira e laterais. Amassados, lascas ou só marcas de uso?",
+          options: [
+            { v: "ok", icon: "✨", label: "Impecável" },
+            { v: "leve", icon: "👌", label: "Marcas de uso" },
+            { v: "problema", icon: "💢", label: "Amassado" },
+          ]},
+        { id: "botoes", emoji: "🔘", title: "Os botões respondem?",
+          help: "Volume e power funcionando firme?",
+          options: [
+            { v: "ok", icon: "✅", label: "Todos OK" },
+            { v: "leve", icon: "🟡", label: "Um falha" },
+            { v: "problema", icon: "❌", label: "Vários falham" },
+          ]},
+        { id: "biometria", emoji: "🔓", title: "Face ID / Touch ID funciona?",
+          options: [
+            { v: "ok", icon: "✅", label: "Sempre" },
+            { v: "leve", icon: "🟡", label: "Às vezes" },
+            { v: "problema", icon: "❌", label: "Não funciona" },
+          ]},
+      ]},
+      { section: "Câmera e som", items: [
+        { id: "cameras", emoji: "📷", title: "As câmeras tiram foto nítida?",
+          options: [
+            { v: "ok", icon: "✅", label: "As duas OK" },
+            { v: "leve", icon: "🟡", label: "Uma falha" },
+            { v: "problema", icon: "❌", label: "Borrada" },
+          ]},
+        { id: "som", emoji: "🔊", title: "Alto-falantes saem som limpo?",
+          options: [
+            { v: "ok", icon: "✅", label: "Som limpo" },
+            { v: "leve", icon: "🟡", label: "Som baixo" },
+            { v: "problema", icon: "❌", label: "Chia/falha" },
+          ]},
+      ]},
+      { section: "Conectividade e Software", items: [
+        { id: "carga", emoji: "🔌", title: "Carrega normalmente?",
+          options: [
+            { v: "ok", icon: "✅", label: "Normal" },
+            { v: "leve", icon: "🟡", label: "Precisa ajeitar" },
+            { v: "problema", icon: "❌", label: "Não carrega" },
+          ]},
+        { id: "icloud", emoji: "☁️", title: "Está sem bloqueio de iCloud?",
+          options: [
+            { v: "ok", icon: "✅", label: "Sem bloqueio" },
+            { v: "problema", icon: "❌", label: "Bloqueado" },
+          ]},
+        { id: "originais", emoji: "🛠️", title: "Peças são originais?",
+          help: "Tela e bateria nunca foram trocadas em assistência paralela?",
+          options: [
+            { v: "ok", icon: "✅", label: "Original" },
+            { v: "leve", icon: "🟡", label: "Não sei" },
+            { v: "problema", icon: "❌", label: "Já trocou" },
+          ]},
+      ]},
+    ],
+    macbook: [
+      { section: "Tela", items: [
+        { id: "tela", emoji: "🖥️", title: "Como está a tela?",
+          help: "Riscos profundos, manchas escuras, pixels mortos ou trincas?",
+          options: [
+            { v: "ok", icon: "✨", label: "Perfeita" },
+            { v: "leve", icon: "👌", label: "Riscos leves" },
+            { v: "problema", icon: "💢", label: "Trincada" },
+          ]},
+        { id: "dobradica", emoji: "📐", title: "A dobradiça está firme?",
+          help: "Abre e fecha sem folga? A tela fica no ângulo que você deixa?",
+          options: [
+            { v: "ok", icon: "✅", label: "Firme" },
+            { v: "leve", icon: "🟡", label: "Um pouco mole" },
+            { v: "problema", icon: "❌", label: "Bamba" },
+          ]},
+      ]},
+      { section: "Bateria", items: [
+        { id: "bateria_ciclos", emoji: "🔋", title: "Quantos ciclos a bateria tem?",
+          help: "Option + clique no menu Apple → Informações do Sistema → Energia → Ciclos.",
+          type: "cycles" },
+      ]},
+      { section: "Estrutura", items: [
+        { id: "corpo", emoji: "📦", title: "Como está o chassi?",
+          help: "Tampa, base e laterais. Amassados, lascas ou só marquinhas?",
+          options: [
+            { v: "ok", icon: "✨", label: "Impecável" },
+            { v: "leve", icon: "👌", label: "Marcas de uso" },
+            { v: "problema", icon: "💢", label: "Amassado" },
+          ]},
+        { id: "teclado", emoji: "⌨️", title: "O teclado funciona 100%?",
+          help: "Todas as teclas respondem, sem nenhuma travada, dupla ou que não funciona?",
+          options: [
+            { v: "ok", icon: "✅", label: "Tudo OK" },
+            { v: "leve", icon: "🟡", label: "Uma falha" },
+            { v: "problema", icon: "❌", label: "Várias falham" },
+          ]},
+        { id: "trackpad", emoji: "👆", title: "E o trackpad?",
+          help: "Clique e gestos funcionando bem em toda a área?",
+          options: [
+            { v: "ok", icon: "✅", label: "Perfeito" },
+            { v: "leve", icon: "🟡", label: "Falha leve" },
+            { v: "problema", icon: "❌", label: "Não funciona" },
+          ]},
+      ]},
+      { section: "Câmera e som", items: [
+        { id: "cameras", emoji: "📷", title: "Webcam funcionando?",
+          help: "Abra o FaceTime ou Photo Booth. Imagem clara e sem falhas?",
+          options: [
+            { v: "ok", icon: "✅", label: "OK" },
+            { v: "leve", icon: "🟡", label: "Embaçada" },
+            { v: "problema", icon: "❌", label: "Não funciona" },
+          ]},
+        { id: "som", emoji: "🔊", title: "Alto-falantes sem chiado?",
+          help: "Toque uma música em volume médio-alto. Som limpo nos dois lados?",
+          options: [
+            { v: "ok", icon: "✅", label: "Som limpo" },
+            { v: "leve", icon: "🟡", label: "Som baixo" },
+            { v: "problema", icon: "❌", label: "Chia/falha" },
+          ]},
+      ]},
+      { section: "Conectividade e Software", items: [
+        { id: "portas", emoji: "🔌", title: "Todas as portas funcionam?",
+          help: "USB-C, Thunderbolt, MagSafe. Carrega e reconhece dispositivos?",
+          options: [
+            { v: "ok", icon: "✅", label: "Todas OK" },
+            { v: "leve", icon: "🟡", label: "Uma falha" },
+            { v: "problema", icon: "❌", label: "Várias falham" },
+          ]},
+        { id: "icloud", emoji: "☁️", title: "Sem bloqueio de iCloud / Apple ID?",
+          help: "Você consegue formatar sem pedir senha de outro Apple ID?",
+          options: [
+            { v: "ok", icon: "✅", label: "Sem bloqueio" },
+            { v: "problema", icon: "❌", label: "Bloqueado" },
+          ]},
+        { id: "originais", emoji: "🛠️", title: "Peças originais?",
+          help: "Tela, bateria, teclado nunca foram trocados em assistência paralela?",
+          options: [
+            { v: "ok", icon: "✅", label: "Original" },
+            { v: "leve", icon: "🟡", label: "Não sei" },
+            { v: "problema", icon: "❌", label: "Já trocou" },
+          ]},
+      ]},
+    ],
+  };
+
+  function showSlide(idx) {
+    document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+    document.querySelector(`[data-slide="${slides[idx]}"]`).classList.add("active");
+    currentSlide = idx;
+    const pct = (idx / (slides.length - 1)) * 100;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("stepNow").textContent = idx + 1;
+    document.getElementById("stepTotal").textContent = slides.length;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goNext() {
+    if (currentSlide < slides.length - 1) {
+      if (slides[currentSlide + 1] === "checklist") renderChecklist();
+      if (slides[currentSlide + 1] === "result") updateResult();
+      showSlide(currentSlide + 1);
+    }
+  }
+  function goBack() { if (currentSlide > 0) showSlide(currentSlide - 1); }
+
+  function selectDevice(d) {
+    currentDevice = d;
+    document.querySelectorAll("[data-device]").forEach(c => c.classList.remove("selected"));
+    document.querySelector(`[data-device="${d}"]`).classList.add("selected");
+    document.getElementById("deviceNext").disabled = false;
+    Object.keys(answers).forEach(k => delete answers[k]);
+    const placeholder = d === "iphone" ? "Ex: iPhone 14 Pro..." :
+                        d === "ipad" ? "Ex: iPad Pro 11\"..." :
+                        "Ex: MacBook Air M2...";
+    document.getElementById("deviceModel").placeholder = placeholder;
+    document.getElementById("deviceModel").value = "";
+  }
+
+  function normalizar(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function onModelInput() {
+    if (!currentDevice) return;
+    const input = document.getElementById("deviceModel");
+    const term = normalizar(input.value.trim());
+    const list = document.getElementById("acList");
+    const all = MODELS[currentDevice];
+    let filtered;
+    if (term.length === 0) {
+      filtered = all.slice(0, 8);
+    } else {
+      filtered = all.filter(m => normalizar(m).includes(term)).slice(0, 8);
+    }
+    if (filtered.length === 0) {
+      list.classList.remove("open");
+      return;
+    }
+    list.innerHTML = filtered.map(m => {
+      const idx = normalizar(m).indexOf(term);
+      let display = escapeHTML(m);
+      if (term.length > 0 && idx >= 0) {
+        display = escapeHTML(m.substring(0, idx)) + "<mark>" + escapeHTML(m.substring(idx, idx + term.length)) + "</mark>" + escapeHTML(m.substring(idx + term.length));
+      }
+      return `<div class="ac-item" data-model="${escapeAttr(m)}">${display}</div>`;
+    }).join("");
+    list.classList.add("open");
+    list.querySelectorAll(".ac-item").forEach(item => {
+      item.addEventListener("mousedown", e => {
+        e.preventDefault();
+        pickModel(item.dataset.model);
+      });
+    });
+  }
+  function escapeHTML(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function escapeAttr(s) { return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;"); }
+  function pickModel(m) {
+    document.getElementById("deviceModel").value = m;
+    closeAc();
+  }
+  function closeAc() {
+    document.getElementById("acList").classList.remove("open");
+  }
+  function validateModel() {
+    const m = document.getElementById("deviceModel").value.trim();
+    if (!m) { alert("Digite o modelo do aparelho."); return; }
+    goNext();
+  }
+
+  function renderChecklist() {
+    const container = document.getElementById("checklistContainer");
+    container.innerHTML = "";
+    const sections = CHECKLISTS[currentDevice];
+    sections.forEach((section, si) => {
+      const title = document.createElement("div");
+      title.className = "check-section-title";
+      title.innerHTML = `
+        <span class="num">${si + 1}</span>
+        <span class="name">${section.section}</span>
+        <span class="line"></span>
+      `;
+      container.appendChild(title);
+      section.items.forEach(item => {
+        const block = document.createElement("div");
+        block.className = "check-question";
+        block.dataset.id = item.id;
+        block.innerHTML = renderQuestion(item);
+        container.appendChild(block);
+      });
+    });
+
+    container.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.dataset.item;
+        const value = btn.dataset.value;
+        const parent = btn.closest(".check-question");
+        parent.querySelectorAll(".opt-btn").forEach(b => {
+          b.classList.remove("active-ok", "active-warn", "active-bad");
+        });
+        const cls = value === "ok" ? "active-ok" : value === "leve" ? "active-warn" : "active-bad";
+        btn.classList.add(cls);
+        parent.classList.add("answered");
+        answers[item] = value;
+      });
+    });
+    container.querySelectorAll(".battery-slider").forEach(slider => {
+      slider.addEventListener("input", () => {
+        const v = slider.value;
+        const display = slider.closest(".battery-control").querySelector(".battery-value");
+        display.textContent = v;
+        answers[slider.dataset.item] = v;
+        slider.closest(".check-question").classList.add("answered");
+      });
+      // marca o valor inicial como resposta
+      answers[slider.dataset.item] = slider.value;
+    });
+  }
+
+  function renderQuestion(item) {
+    let body = "";
+    if (item.type === "percent") {
+      body = `
+        <div class="battery-control">
+          <div class="battery-readout">
+            <span class="battery-value">85</span><span class="battery-unit">% de saúde</span>
+          </div>
+          <input type="range" class="battery-slider" min="0" max="100" value="85" data-item="${item.id}" />
+          <button class="battery-skip" type="button" onclick="skipBattery(this, '${item.id}')">Não sei a saúde da bateria</button>
+        </div>
+      `;
+    } else if (item.type === "cycles") {
+      body = `
+        <div class="battery-control">
+          <div class="battery-readout">
+            <span class="battery-value">250</span><span class="battery-unit"> ciclos</span>
+          </div>
+          <input type="range" class="battery-slider" min="0" max="1500" value="250" step="10" data-item="${item.id}" />
+          <button class="battery-skip" type="button" onclick="skipBattery(this, '${item.id}')">Não sei os ciclos</button>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="check-options">
+          ${item.options.map(o => `
+            <button class="opt-btn" type="button" data-item="${item.id}" data-value="${o.v}">
+              <span class="opt-icon">${o.icon}</span>
+              <span>${o.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+    return `
+      <div class="check-header">
+        <span class="check-emoji">${item.emoji}</span>
+        <div>
+          <div class="check-title">${item.title}</div>
+          ${item.help ? `<div class="check-help">${item.help}</div>` : ""}
+        </div>
+      </div>
+      ${body}
+    `;
+  }
+
+  function skipBattery(btn, id) {
+    answers[id] = "skipped";
+    const parent = btn.closest(".check-question");
+    parent.classList.add("answered");
+    parent.querySelector(".battery-control").innerHTML =
+      `<div style="text-align:center;padding:8px;color:var(--muted);font-size:14px;font-weight:500;">⏭️ Você marcou que não sabe — sem problema</div>`;
+  }
+
+  function calcScore() {
+    const sections = CHECKLISTS[currentDevice];
+    const allItems = sections.flatMap(s => s.items);
+    let possible = 0;
+    let got = 0;
+    allItems.forEach(item => {
+      if (item.type === "percent") {
+        const v = answers[item.id];
+        if (v === "skipped" || v === undefined) return;
+        possible += 15;
+        const num = parseFloat(v);
+        if (!isNaN(num)) got += Math.max(0, Math.min(15, (num / 100) * 15));
+      } else if (item.type === "cycles") {
+        const v = answers[item.id];
+        if (v === "skipped" || v === undefined) return;
+        possible += 15;
+        const num = parseFloat(v);
+        if (!isNaN(num)) got += Math.max(0, 15 - (num / 1000) * 15);
+      } else {
+        const a = answers[item.id];
+        if (a === undefined) return;
+        possible += 5;
+        if (a === "ok") got += 5;
+        else if (a === "leve") got += 2.5;
+      }
+    });
+    return possible > 0 ? Math.round((got / possible) * 100) : 0;
+  }
+
+  function getCondition(pct, hasAnswers) {
+    if (!hasAnswers) return { txt: "Pendente", desc: "Volte e responda o checklist.", color: "#999", short: "pendente" };
+    if (pct >= 90) return { txt: "Excelente", desc: "Aparelho em estado quase impecável — alto valor de troca.", color: "#22c55e", short: "excelente" };
+    if (pct >= 75) return { txt: "Muito bom", desc: "Pequenos detalhes de uso, mas ótimo estado geral.", color: "#84cc16", short: "muito bom" };
+    if (pct >= 55) return { txt: "Bom", desc: "Funcional, com sinais visíveis de uso. Boa proposta de troca.", color: "#facc15", short: "bom" };
+    if (pct >= 35) return { txt: "Regular", desc: "Apresenta problemas que afetam o valor de avaliação.", color: "#fb923c", short: "regular" };
+    return { txt: "Para reparo", desc: "Aparelho com defeitos importantes. Vamos avaliar caso a caso.", color: "#ef4444", short: "para reparo" };
+  }
+
+  function updateResult() {
+    const pct = calcScore();
+    const hasAnswers = Object.keys(answers).length > 0;
+    const cond = getCondition(pct, hasAnswers);
+    document.getElementById("scoreNumber").textContent = pct;
+    const circumference = 490;
+    const offset = circumference - (pct / 100) * circumference;
+    document.getElementById("scoreRing").style.strokeDashoffset = offset;
+    document.getElementById("condText").textContent = cond.txt;
+    document.getElementById("condText").style.color = cond.color;
+    document.getElementById("condDesc").textContent = cond.desc;
+    document.getElementById("condInline").textContent = cond.short;
+  }
+
+  function enviarWhatsApp() {
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    if (!name || !phone) { alert("Por favor, preencha seu nome e WhatsApp."); return; }
+    const model = document.getElementById("deviceModel").value.trim();
+    const age = document.getElementById("deviceAge").value;
+    const notes = document.getElementById("customerNotes").value;
+    const score = document.getElementById("scoreNumber").textContent;
+    const cond = document.getElementById("condText").textContent;
+    const deviceName = currentDevice === "iphone" ? "iPhone" :
+                       currentDevice === "ipad" ? "iPad" : "MacBook";
+
+    const sections = CHECKLISTS[currentDevice];
+    let checklistText = "";
+    sections.forEach(section => {
+      let lines = [];
+      section.items.forEach(item => {
+        const a = answers[item.id];
+        if (a === undefined || a === "") return;
+        let mark;
+        if (item.type === "percent") mark = a === "skipped" ? "❓ Não sabe" : `${a}% de saúde`;
+        else if (item.type === "cycles") mark = a === "skipped" ? "❓ Não sabe" : `${a} ciclos`;
+        else mark = a === "ok" ? "✅" : a === "leve" ? "⚠️" : "❌";
+        lines.push(`  ${mark} ${item.title.replace(/\?$/, "")}`);
+      });
+      if (lines.length > 0) checklistText += `\n*${section.section}*\n${lines.join("\n")}\n`;
+    });
+
+    const msg =
+`🔍 *AVALIAÇÃO DE SEMINOVO – NEXO*
+
+👤 *Cliente:* ${name}
+📱 *WhatsApp:* ${phone}
+
+━━━━━━━━━━━━━━━
+*APARELHO*
+━━━━━━━━━━━━━━
+• Tipo: ${deviceName}
+• Modelo: ${model}${age ? `\n• Tempo de uso: ${age}` : ""}
+
+━━━━━━━━━━━━━━
+*CHECKLIST*
+━━━━━━━━━━━━━━${checklistText}
+━━━━━━━━━━━━━━
+*RESULTADO*
+━━━━━━━━━━━━━━
+🎯 Score: *${score}/100*
+📊 Condição: *${cond}*${notes ? `\n\n📝 *Observações:*\n${notes}` : ""}
+
+_Enviado pelo formulário nexo.apple_`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  }
+
+  function resetForm() {
+    if (!confirm("Tem certeza que quer começar de novo?")) return;
+    document.querySelectorAll("input, textarea, select").forEach(el => el.value = "");
+    Object.keys(answers).forEach(k => delete answers[k]);
+    currentDevice = null;
+    document.querySelectorAll("[data-device]").forEach(c => c.classList.remove("selected"));
+    document.getElementById("deviceNext").disabled = true;
+    showSlide(0);
+  }
+
+  showSlide(0);
+</script>
+</body>
+</html>
